@@ -182,8 +182,10 @@ domain join fails.
 2. **Internet Protocol Version 4 (TCP/IPv4)** → **Properties**:
    - **IP address / Subnet mask / Default gateway** — the client's static address.
    - **Preferred DNS server** — the DC's IP.
-3. Uncheck **Internet Protocol Version 6 (TCP/IPv6)**. Otherwise the client can pick up
-   DNS from the router over IPv6 and skip the DC.
+3. Uncheck **Internet Protocol Version 6 (TCP/IPv6)**. This is a lab shortcut: with IPv6
+   on, the client can get DNS from the router over IPv6 and skip the DC. Microsoft doesn't
+   recommend disabling IPv6, so on a production network you'd leave it on and point the
+   client's IPv6 DNS at the DC instead.
 
 <img width="782" height="588" alt="Disabling IPV6" src="https://github.com/user-attachments/assets/6e176d0e-d415-4ad3-9954-d19d6be73b34" />
 
@@ -247,5 +249,5 @@ ping lab.local
 | Password rejected creating a user | Complexity rule; also can't contain the username. |
 | Proxmox memory graph looks maxed | Windows caches free RAM — check the guest's Task Manager for real usage. |
 | Client won't join the domain | Client DNS not pointing at the DC — fix Preferred DNS to the DC's IP. |
-| `nslookup lab.local` returns router/ISP IPv6 addresses | Client is using IPv6 DNS from the router — disable IPv6 on the client adapter (Part 7). |
+| Client gets DNS from the router over IPv6 instead of the DC | Point the client's IPv6 DNS at the DC, or as a lab shortcut, uncheck IPv6 on the client adapter (Part 7). |
 | Static-IP warning during promotion | Usually IPv6 still on auto; safe if IPv4 is static. |
