@@ -92,9 +92,7 @@ authentication, DNS, and policy actually fit together.
 
 The biggest lesson was how much depends on DNS. A client can't find the domain, let alone
 join it, unless it's using the DC as its DNS server. I turned off IPv6 on WIN11-A so it
-wouldn't pull DNS from my router. That's fine for a lab, but on a real network I'd leave
-IPv6 on and point the client's IPv6 DNS at the DC.
-
+wouldn't pull DNS from my router. 
 ---
 
 ## Roadmap
