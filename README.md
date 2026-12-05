@@ -65,7 +65,7 @@ authentication, DNS, and policy actually fit together.
 | CPU | 2 cores, type `host` |
 | Memory | 5 GB (4 GB minimum; 5 GB comfortable) |
 | Network | `vmbr0`, Intel E1000 model |
-| QEMU Agent | Enabled (channel only; guest agent install pending) |
+| QEMU Agent | Enabled |
 
 ### WIN11-A — Client VM
 
@@ -77,7 +77,7 @@ authentication, DNS, and policy actually fit together.
 | Disk | 64 GB, SATA bus |
 | CPU | 2 cores, type `host` |
 | Memory | 4 GB |
-| Network | `vmbr0`, Intel E1000 model, IPv6 disabled |
+| Network | `vmbr0`, Intel E1000 model, IPv6 disabled (lab shortcut) |
 
 ---
 
@@ -90,9 +90,10 @@ authentication, DNS, and policy actually fit together.
 - Signed in to WIN11-A as `LAB\testuser`; `whoami` returns `lab\testuser`, confirming
   the client authenticates against the domain controller.
 
-**Key takeaway:** almost every client-side problem in AD comes back to DNS. The client has
-to use the DC as its DNS server, and disabling IPv6 on the client adapter kept it from
-picking up DNS from the router instead.
+The biggest lesson was how much depends on DNS. A client can't find the domain, let alone
+join it, unless it's using the DC as its DNS server. I turned off IPv6 on WIN11-A so it
+wouldn't pull DNS from my router. That's fine for a lab, but on a real network I'd leave
+IPv6 on and point the client's IPv6 DNS at the DC.
 
 ---
 
